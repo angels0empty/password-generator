@@ -40,3 +40,5 @@ logs/
 
 # Ignore Gradle build output directory
 build
+
+password-generator.jar

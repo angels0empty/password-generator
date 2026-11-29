@@ -6,6 +6,8 @@
 
 ```text
 password-generator/
+├── README.md                           # описание проекта и команды запуска
+├── .github/workflows/release.yml       # сборка и публикация JAR для каждой ОС
 ├── build.gradle                        # зависимости, JavaFX, JUnit, JAR, JavaDoc
 ├── settings.gradle                     # имя Gradle-проекта
 ├── gradlew / gradlew.bat               # запуск Gradle без системной установки
@@ -27,8 +29,10 @@ password-generator/
 │   ├── PasswordGeneratorTest.java
 │   ├── SettingsValidatorTest.java
 │   └── BenchmarkTest.java
+├── docs/images/                        # скриншоты графического интерфейса
+├── docs/diagrams/                      # PNG диаграмм
 ├── docs/javadoc/                       # HTML-документация (gradlew javadoc)
-├── password-generator.jar              # готовый fat JAR (Windows)
+├── password-generator-windows.jar      # готовый fat JAR (Windows)
 ├── password-generator-linux-x64.jar    # готовый fat JAR (Linux x64)
 ├── .gitignore
 └── .gitattributes
@@ -48,7 +52,7 @@ password-generator/
 7. Заполняет оставшиеся позиции через `IntStream`.
 8. Перемешивает результат алгоритмом Фишера-Йетса.
 
-Для рандома спользуется `SecureRandom`. Пароли не записываются в логи.
+Для рандома используется `SecureRandom`. Пароли не записываются в логи.
 
 Поддерживаются:
 
@@ -124,17 +128,10 @@ password-generator/
 
 ## 6. Сборка и запуск
 
-В корне репозитория лежит готовый `password-generator.jar` и `password-generator-linux-x64.jar` для **Windows** & **Linux**. Сборка `.jar` для **macOS** доступна в разделе **Releases**. Для каждой системы свой JAR-ник.
+В разделе **Releases** публикуются сборки для Windows (`password-generator-windows.jar`), Linux x64 (`password-generator-linux-x64.jar`) и macOS (`password-generator-macos.jar`).
+После `./gradlew build` задача `shadowJar` копирует fat JAR для текущей платформы в корень проекта под именем `password-generator.jar`.
 Для сборки нужен JDK 17, для запуска готового JAR - Java 17 или новее. 
 Команды ниже написаны в едином виде для PowerShell и Unix-оболочек (Linux/macOS/etc): `./gradlew`. На Linux/macOS при необходимости предварительно выдаются права на запуск (`chmod +x gradlew`), в старом CMD/PowerShell при ошибке можно использовать `.\gradlew` или `gradlew.bat`.
-
-### Windows
-Ввиду того, что в проекте все заточено под UTF-8 - могут быть проблемы с отображением кириллицы.
-Если таковы возникнут - рекомендуется поменять кодировку:
-```bat
-chcp 65001
-```
-На работу программы это не влияет (может быть неправильное отображение кириллицы в логе)
 
 ### Полная сборка
 
@@ -144,7 +141,17 @@ chcp 65001
 
 Команда компилирует проект, запускает JUnit-тесты и создаёт fat JAR `password-generator.jar`.
 
+### Запуск из исходников
+
+```bash
+./gradlew run
+```
+
+Gradle запускает `passwordgenerator.Launcher`, который открывает графический интерфейс при запуске без аргументов.
+
 ### Графический интерфейс из JAR
+
+Здесь и далее вместо `password-generator.jar` можно подставить `password-generator-windows.jar` или `password-generator-linux-x64.jar` из корня репозитория.
 
 ```bash
 java -jar password-generator.jar
@@ -170,7 +177,7 @@ java -jar password-generator.jar test
 ./gradlew test
 ```
 
-В проекте 26 тест-кейсов в 12 тест-методах. Используются параметризованные тесты (`@ValueSource`, `@CsvSource`, `@MethodSource`) и AssertJ. Проверяются алфавиты, обязательные группы, ошибки настроек, миллион символов, статистика, CSV, сведения о системе и отмена.
+В проекте 20 тест-методов, 30 тест-кейсов с учётом параметризации. Используются параметризованные тесты (`@ValueSource`, `@CsvSource`, `@MethodSource`) и AssertJ. Проверяются алфавиты, обязательные группы, ошибки настроек, миллион символов, статистика, CSV, сведения о системе и отмена.
 
 ### JavaDoc
 
@@ -178,17 +185,46 @@ java -jar password-generator.jar test
 ./gradlew javadoc
 ```
 
-Документация генерируется для public и private методов. Документация находится в `docs/javadoc/index.html`.
+Документация включает открытые и защищённые члены классов. Документация находится в `docs/javadoc/index.html`.
+
+### Примечание для Windows
+
+Проект использует UTF-8, поэтому в консоли Windows кириллица может отображаться некорректно.
+Если возникли такие проблемы, переключите кодовую страницу консоли на UTF-8.
+
+```bat
+chcp 65001
+```
 
 ## 7. Используемые библиотеки
 
-| Библиотека | Зачем нужна |
-| --- | --- |
-| JavaFX | Графический интерфейс |
-| log4j-api / log4j-core | Логирование в консоль и файл |
-| OSHI | Сведения о системе (CPU, RAM, ОС) для `system-info.txt` |
-| JUnit Jupiter | Автоматические Unit-тесты |
-| AssertJ | Читаемые проверки в тестах: `assertThat(...)` |
-| OpenJFX Gradle Plugin | Подключение JavaFX к Gradle |
-| Shadow Gradle Plugin | Fat JAR со всеми зависимостями для `java -jar` |
+| Библиотека | Зачем нужна | Что даёт приложению |
+| --- | --- | --- |
+| JavaFX | Графический интерфейс | Кроссплатформенный GUI с готовыми элементами управления |
+| log4j-api / log4j-core | Настраиваемое логирование | Запись событий в консоль и файл с уровнями логирования |
+| log4j-slf4j2-impl | Связь SLF4J с Log4j 2 | Сообщения сторонних библиотек попадают в общие логи |
+| OSHI | Сведения о CPU, RAM и ОС | Привязка замеров к тестовому стенду через `system-info.txt` |
+| JUnit Jupiter | Запуск обычных и параметризованных тестов | Автоматическая проверка генерации, валидации и бенчмарка |
+| AssertJ | Проверка ожидаемых результатов | Читаемые проверки значений, файлов и исключений |
+| OpenJFX Gradle Plugin | Подключение JavaFX к Gradle | Подбор модулей JavaFX для текущей платформы |
+| Shadow Gradle Plugin | Упаковка приложения с зависимостями | Один JAR для запуска через `java -jar` |
+| Gradle | Автоматизация сборки | Компиляция, запуск тестов и упаковка одной командой |
+| JavaDoc | Генерация справки по Java-коду | HTML-справка по классам и их API |
 
+## 8. Диаграммы
+
+- **Диаграмма классов** показывает классы приложения и их связи.
+
+  ![Диаграмма классов](docs/diagrams/class-diagram.png)
+
+- **Диаграмма прецедентов** показывает доступные пользователю действия в GUI и консоли.
+
+  ![Диаграмма прецедентов](docs/diagrams/usecase-diagram.png)
+
+- **Блок-схема, часть 1** показывает ввод, нормализацию и проверку параметров.
+
+  ![Блок-схема, часть 1](docs/diagrams/flowchart-1.png)
+
+- **Блок-схема, часть 2** показывает формирование алфавита, генерацию и тасование. 
+
+  ![Блок-схема, часть 2](docs/diagrams/flowchart-2.png)
