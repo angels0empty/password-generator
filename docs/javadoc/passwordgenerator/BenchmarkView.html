@@ -43,13 +43,13 @@ loadScripts(document, 'script');</script>
 <ul class="sub-nav-list">
 <li>Summary:&nbsp;</li>
 <li>Nested&nbsp;|&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-summary">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-summary">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-summary">Method</a></li>
 </ul>
 <ul class="sub-nav-list">
 <li>Detail:&nbsp;</li>
-<li>Field&nbsp;|&nbsp;</li>
+<li><a href="#field-detail">Field</a>&nbsp;|&nbsp;</li>
 <li><a href="#constructor-detail">Constr</a>&nbsp;|&nbsp;</li>
 <li><a href="#method-detail">Method</a></li>
 </ul>
@@ -80,6 +80,45 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private javafx.concurrent.Task&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&gt;&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#benchmarkTask" class="member-name-link">benchmarkTask</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private final javafx.scene.control.Button</code></div>
+<div class="col-second odd-row-color"><code><a href="#cancelButton" class="member-name-link">cancelButton</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private static final org.apache.logging.log4j.Logger</code></div>
+<div class="col-second even-row-color"><code><a href="#LOG" class="member-name-link">LOG</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private final javafx.scene.control.ProgressBar</code></div>
+<div class="col-second odd-row-color"><code><a href="#progressBar" class="member-name-link">progressBar</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final javafx.scene.layout.BorderPane</code></div>
+<div class="col-second even-row-color"><code><a href="#root" class="member-name-link">root</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#SERIES_COUNT" class="member-name-link">SERIES_COUNT</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final javafx.scene.control.Button</code></div>
+<div class="col-second even-row-color"><code><a href="#startButton" class="member-name-link">startButton</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>private final javafx.scene.control.Label</code></div>
+<div class="col-second odd-row-color"><code><a href="#statusLabel" class="member-name-link">statusLabel</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>private final javafx.scene.control.TableView&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#table" class="member-name-link">table</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -106,10 +145,87 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.Node</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getView()" class="member-name-link">getView</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addResult(passwordgenerator.Benchmark.Result)" class="member-name-link">addResult</a><wbr>(<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&nbsp;result)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Добавляет результат серии в таблицу и обновляет прогресс.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cancelBenchmark()" class="member-name-link">cancelBenchmark</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Запрашивает отмену только задачи бенчмарка.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#configureControls()" class="member-name-link">configureControls</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Настраивает кнопки и таблицу.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private javafx.scene.Node</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createBottomPanel()" class="member-name-link">createBottomPanel</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Создаёт нижнюю панель прогресса и состояния.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private javafx.scene.control.TableView&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createTable()" class="member-name-link">createTable</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Создаёт таблицу итоговой статистики.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private javafx.concurrent.Task&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&gt;&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createTask()" class="member-name-link">createTask</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Создаёт задачу полного бенчмарка.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private javafx.scene.Node</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createTopPanel()" class="member-name-link">createTopPanel</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Создаёт верхнюю панель с описанием и кнопками.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#finishCancelled()" class="member-name-link">finishCancelled</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Отображает отмену бенчмарка.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#finishError(java.lang.Throwable)" class="member-name-link">finishError</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;exception)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Отображает ошибку бенчмарка.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#finishSuccess()" class="member-name-link">finishSuccess</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Отображает успешное завершение бенчмарка.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#formatField(passwordgenerator.Benchmark.Result,java.lang.String)" class="member-name-link">formatField</a><wbr>(<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&nbsp;result,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Форматирует выбранное поле результата для таблицы.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>javafx.scene.Node</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getView()" class="member-name-link">getView</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Возвращает корневой элемент вкладки.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRunning(boolean)" class="member-name-link">setRunning</a><wbr>(boolean&nbsp;running)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Переключает доступность кнопок бенчмарка.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showError(java.lang.Throwable)" class="member-name-link">showError</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;exception)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Показывает ошибку без аварийного завершения приложения.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startBenchmark()" class="member-name-link">startBenchmark</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Запускает бенчмарк в фоне.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private javafx.scene.control.TableColumn&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#textColumn(java.lang.String,java.lang.String)" class="member-name-link">textColumn</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Создаёт одну текстовую колонку для поля результата.</div>
 </div>
 </div>
 </div>
@@ -123,6 +239,68 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="LOG">
+<h3>LOG</h3>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">org.apache.logging.log4j.Logger</span>&nbsp;<span class="element-name">LOG</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="SERIES_COUNT">
+<h3>SERIES_COUNT</h3>
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">SERIES_COUNT</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="root">
+<h3>root</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.layout.BorderPane</span>&nbsp;<span class="element-name">root</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="table">
+<h3>table</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.TableView&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&gt;</span>&nbsp;<span class="element-name">table</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="progressBar">
+<h3>progressBar</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.ProgressBar</span>&nbsp;<span class="element-name">progressBar</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="statusLabel">
+<h3>statusLabel</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Label</span>&nbsp;<span class="element-name">statusLabel</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="startButton">
+<h3>startButton</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Button</span>&nbsp;<span class="element-name">startButton</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="cancelButton">
+<h3>cancelButton</h3>
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">javafx.scene.control.Button</span>&nbsp;<span class="element-name">cancelButton</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="benchmarkTask">
+<h3>benchmarkTask</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.concurrent.Task&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&gt;&gt;</span>&nbsp;<span class="element-name">benchmarkTask</span></div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -152,6 +330,113 @@ loadScripts(document, 'script');</script>
 <dt>Returns:</dt>
 <dd>корневой элемент вкладки</dd>
 </dl>
+</section>
+</li>
+<li>
+<section class="detail" id="configureControls()">
+<h3>configureControls</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">configureControls</span>()</div>
+<div class="block">Настраивает кнопки и таблицу.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="createTopPanel()">
+<h3>createTopPanel</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.Node</span>&nbsp;<span class="element-name">createTopPanel</span>()</div>
+<div class="block">Создаёт верхнюю панель с описанием и кнопками.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="createTable()">
+<h3>createTable</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.control.TableView&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&gt;</span>&nbsp;<span class="element-name">createTable</span>()</div>
+<div class="block">Создаёт таблицу итоговой статистики.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="textColumn(java.lang.String,java.lang.String)">
+<h3>textColumn</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.control.TableColumn&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">textColumn</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
+<div class="block">Создаёт одну текстовую колонку для поля результата.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="formatField(passwordgenerator.Benchmark.Result,java.lang.String)">
+<h3>formatField</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">formatField</span><wbr><span class="parameters">(<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&nbsp;result,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;field)</span></div>
+<div class="block">Форматирует выбранное поле результата для таблицы.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="createBottomPanel()">
+<h3>createBottomPanel</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.scene.Node</span>&nbsp;<span class="element-name">createBottomPanel</span>()</div>
+<div class="block">Создаёт нижнюю панель прогресса и состояния.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="startBenchmark()">
+<h3>startBenchmark</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">startBenchmark</span>()</div>
+<div class="block">Запускает бенчмарк в фоне.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="createTask()">
+<h3>createTask</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">javafx.concurrent.Task&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&gt;&gt;</span>&nbsp;<span class="element-name">createTask</span>()</div>
+<div class="block">Создаёт задачу полного бенчмарка.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addResult(passwordgenerator.Benchmark.Result)">
+<h3>addResult</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addResult</span><wbr><span class="parameters">(<a href="Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a>&nbsp;result)</span></div>
+<div class="block">Добавляет результат серии в таблицу и обновляет прогресс.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="finishSuccess()">
+<h3>finishSuccess</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">finishSuccess</span>()</div>
+<div class="block">Отображает успешное завершение бенчмарка.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="finishCancelled()">
+<h3>finishCancelled</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">finishCancelled</span>()</div>
+<div class="block">Отображает отмену бенчмарка.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="finishError(java.lang.Throwable)">
+<h3>finishError</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">finishError</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;exception)</span></div>
+<div class="block">Отображает ошибку бенчмарка.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setRunning(boolean)">
+<h3>setRunning</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setRunning</span><wbr><span class="parameters">(boolean&nbsp;running)</span></div>
+<div class="block">Переключает доступность кнопок бенчмарка.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="cancelBenchmark()">
+<h3>cancelBenchmark</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">cancelBenchmark</span>()</div>
+<div class="block">Запрашивает отмену только задачи бенчмарка.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="showError(java.lang.Throwable)">
+<h3>showError</h3>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showError</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;exception)</span></div>
+<div class="block">Показывает ошибку без аварийного завершения приложения.</div>
 </section>
 </li>
 </ul>
