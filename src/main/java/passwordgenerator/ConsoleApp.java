@@ -55,23 +55,26 @@ public class ConsoleApp {
         if (password.length() <= 200) {
             System.out.println("[+] " + password);
         } else {
-            copyToClipboard(password);
+            boolean copied = copyToClipboard(password);
+            String message = copied ? "полный пароль в буфере обмена" : "полный пароль не скопирован";
             System.out.println("[+] " + password.substring(0, 32)
-                    + "... (обрезано; полный пароль в буфере обмена)");
+                    + "... (обрезано; " + message + ")");
         }
         System.out.printf(Locale.US, "[+] %.3f мс%n", milliseconds);
         LOG.info("Console generation: length={}, time={} ms", password.length(), milliseconds);
     }
 
     /** Копирует текст в системный буфер обмена. */
-    private static void copyToClipboard(String text) {
+    private static boolean copyToClipboard(String text) {
         try {
             Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();
             clipboard.setContents(new StringSelection(text), null);
+            return true;
         } catch (HeadlessException exception) {
             System.out.println("[!] Буфер обмена недоступен без графической среды");
         } catch (IllegalStateException exception) {
             System.out.println("[!] Буфер обмена занят, попробуйте ещё раз");
         }
+        return false;
     }
 }

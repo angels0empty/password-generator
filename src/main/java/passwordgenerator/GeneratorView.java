@@ -199,7 +199,9 @@ public class GeneratorView {
         try {
             ClipboardContent content = new ClipboardContent();
             content.putString(password);
-            Clipboard.getSystemClipboard().setContent(content);
+            if (!Clipboard.getSystemClipboard().setContent(content)) {
+                throw new IllegalStateException("Не удалось записать пароль в буфер обмена");
+            }
             statusLabel.setText("[+] Скопировано");
         } catch (Exception exception) {
             showError(exception);
