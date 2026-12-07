@@ -6,6 +6,7 @@ import oshi.hardware.GlobalMemory;
 import oshi.software.os.OperatingSystem;
 
 import java.io.File;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 
@@ -28,6 +29,9 @@ public final class SystemInfo {
     public static void writeFile(File file) throws Exception {
         try (PrintWriter writer = new PrintWriter(file, StandardCharsets.UTF_8)) {
             write(writer);
+            if (writer.checkError()) {
+                throw new IOException("Не удалось записать сведения о системе в " + file);
+            }
         }
     }
 

@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -101,6 +102,12 @@ public class Benchmark {
         Result result = calculate(length, profile, times);
         writeSummary(summary, result);
         details.flush();
+        if (details.checkError()) {
+            throw new IOException("Не удалось записать отдельные замеры в CSV");
+        }
+        if (summary.checkError()) {
+            throw new IOException("Не удалось записать сводную статистику в CSV");
+        }
         LOG.info("Run: length={}, profile=P{}, average={} ms", length, profile,
                 String.format(Locale.US, "%.3f", result.average));
         return result;
