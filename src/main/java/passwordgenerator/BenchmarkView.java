@@ -54,7 +54,6 @@ public class BenchmarkView {
     private void configureControls() {
         cancelButton.setDisable(true);
         startButton.setOnAction(event -> startBenchmark());
-        cancelButton.setOnAction(event -> cancelBenchmark());
         progressBar.setMaxWidth(Double.MAX_VALUE);
     }
 
@@ -117,11 +116,11 @@ public class BenchmarkView {
         statusLabel.setText("...");
         benchmarkTask = createTask();
         benchmarkTask.setOnSucceeded(event -> finishSuccess());
-        benchmarkTask.setOnCancelled(event -> finishCancelled());
         benchmarkTask.setOnFailed(event -> finishError(benchmarkTask.getException()));
-        setRunning(true);
         Thread thread = new Thread(benchmarkTask);
         thread.setDaemon(true);
+        cancelButton.setOnAction(event -> cancelBenchmark(thread));
+        setRunning(true);
         thread.start();
         LOG.info("Benchmark started from GUI");
     }
@@ -158,8 +157,12 @@ public class BenchmarkView {
         LOG.info("Benchmark cancelled");
     }
 
-    /** Отображает ошибку бенчмарка. */
+    /** Обрабатывает исключение после выхода из рабочего метода. */
     private void finishError(Throwable exception) {
+        if (exception instanceof InterruptedException) {
+            finishCancelled();
+            return;
+        }
         setRunning(false);
         showError(exception);
     }
@@ -170,17 +173,17 @@ public class BenchmarkView {
         cancelButton.setDisable(!running);
     }
 
-    /** Запрашивает отмену только задачи бенчмарка. */
-    private void cancelBenchmark() {
-        if (benchmarkTask != null) {
-            benchmarkTask.cancel(true);
-        }
+    /** Запрашивает отмену. Повторный запуск станет доступным после завершения задачи. */
+    private void cancelBenchmark(Thread thread) {
+        cancelButton.setDisable(true);
+        statusLabel.setText("Отмена…");
+        thread.interrupt();
     }
 
     /** Показывает ошибку без аварийного завершения приложения. */
     private void showError(Throwable exception) {
         String message = exception.getMessage() == null ? exception.toString() : exception.getMessage();
         statusLabel.setText("[-] " + message);
-        LOG.error("Benchmark error", exception);
+        LOG.error("Benchmark error: {}", message, exception);
     }
 }
