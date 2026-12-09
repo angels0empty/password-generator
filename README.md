@@ -126,7 +126,7 @@ password-generator/
 
 ## 6. Сборка и запуск
 
-В разделе [Releases](https://github.com/angels0empty/password-generator-releases) публикуются сборки для Windows (`password-generator-windows.jar`), Linux x64 (`password-generator-linux-x64.jar`) и macOS (`password-generator-macos-arm64.jar` для маков на M1 и новее процессорах, `password-generator-macos-x64.jar` для маков на Intel) .
+В разделе [Releases](https://github.com/angels0empty/password-generator/releases) публикуются сборки для Windows (`password-generator-windows.jar`), Linux x64 (`password-generator-linux-x64.jar`) и macOS (`password-generator-macos-arm64.jar` для маков на M1 и новее процессорах, `password-generator-macos-x64.jar` для маков на Intel) .
 После `./gradlew build` задача `shadowJar` копирует fat JAR для текущей платформы в корень проекта под именем `password-generator.jar`.
 Для сборки нужен JDK 17, для запуска готового JAR - Java 17 или новее. 
 Команды ниже написаны в едином виде для PowerShell и Unix-оболочек (Linux/macOS/etc): `./gradlew`. На Linux/macOS при необходимости предварительно выдаются права на запуск (`chmod +x gradlew`), в старом CMD/PowerShell при ошибке можно использовать `.\gradlew` или `gradlew.bat`.
