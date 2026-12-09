@@ -19,8 +19,10 @@ jobs:
             jar: password-generator-windows.jar
           - os: ubuntu-latest
             jar: password-generator-linux-x64.jar
-          - os: macos-latest
-            jar: password-generator-macos.jar
+          - os: macos-26
+            jar: password-generator-macos-arm64.jar
+          - os: macos-26-intel
+            jar: password-generator-macos-x64.jar
 
     steps:
       - name: Checkout repository
@@ -72,4 +74,5 @@ jobs:
           files: |
             password-generator-windows.jar
             password-generator-linux-x64.jar
-            password-generator-macos.jar
+            password-generator-macos-arm64.jar
+            password-generator-macos-x64.jar
