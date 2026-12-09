@@ -76,6 +76,7 @@ public class GeneratorView {
         copyButton.setDisable(true);
         saveButton.setDisable(true);
         digitsField.disableProperty().bind(digitsBox.selectedProperty().not());
+        resultArea.setEditable(false);
         resultArea.setWrapText(true);
         resultArea.setFont(Font.font("Monospaced", 14));
         generateButton.setOnAction(event -> generatePassword());
