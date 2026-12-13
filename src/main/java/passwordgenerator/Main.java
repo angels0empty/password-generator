@@ -43,12 +43,14 @@ public class Main extends Application {
             } else if (args.length > 0) {
                 LOG.warn("Unknown arguments: {}", Arrays.toString(args));
                 System.out.println("[-] Аргументы: console | test");
+                System.exit(1);
             } else {
                 runGuiOrFallbackToConsole();
             }
         } catch (Exception exception) {
             LOG.error("Application startup error", exception);
             System.out.println("[-] " + exception.getMessage());
+            System.exit(1);
         }
     }
 

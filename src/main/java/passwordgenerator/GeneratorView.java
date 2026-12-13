@@ -243,7 +243,7 @@ public class GeneratorView {
     private void showError(Throwable exception) {
         String message = exception.getMessage() == null ? exception.toString() : exception.getMessage();
         statusLabel.setText("[-] " + message);
-        LOG.error("Generator tab error: {}", message);
+        LOG.error("Generator tab error: {}", message, exception);
     }
 
     /** Результат генерации и его время. */
