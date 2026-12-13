@@ -52,6 +52,8 @@ public class Benchmark {
     public static List<Result> run(File detailsFile, File summaryFile, int[] lengths,
                                    int repeats, Consumer<Result> listener) throws Exception {
         validateSeries(lengths, repeats);
+        checkWritable(detailsFile);
+        checkWritable(summaryFile);
         SystemInfo.writeFile(systemInfoFile(summaryFile));
         List<Result> results = new ArrayList<>();
 
@@ -74,6 +76,11 @@ public class Benchmark {
         if (lengths == null || lengths.length == 0 || repeats < 1) {
             throw new IllegalArgumentException("Неверные параметры бенчмарка");
         }
+    }
+
+    /** Проверяет, что файл можно открыть на запись, не стирая его содержимое. */
+    private static void checkWritable(File file) throws IOException {
+        new FileOutputStream(file, true).close();
     }
 
     /** Создаёт UTF-8 writer для файла с результатами. */

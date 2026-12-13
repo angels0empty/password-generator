@@ -48,7 +48,7 @@ loadScripts(document, 'script');</script>
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
 <dt><a href="passwordgenerator/PasswordGenerator.html#addLetterGroups(java.util.List,java.lang.String,boolean,boolean)" class="member-name-link">addLetterGroups(List&lt;String&gt;, String, boolean, boolean)</a> - Method in class passwordgenerator.<a href="passwordgenerator/PasswordGenerator.html" title="class in passwordgenerator">PasswordGenerator</a></dt>
@@ -106,6 +106,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="passwordgenerator/Benchmark.html#checkStop()" class="member-name-link">checkStop()</a> - Static method in class passwordgenerator.<a href="passwordgenerator/Benchmark.html" title="class in passwordgenerator">Benchmark</a></dt>
 <dd>
 <div class="block">Проверяет запрос на отмену бенчмарка.</div>
+</dd>
+<dt><a href="passwordgenerator/Benchmark.html#checkWritable(java.io.File)" class="member-name-link">checkWritable(File)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/Benchmark.html" title="class in passwordgenerator">Benchmark</a></dt>
+<dd>
+<div class="block">Проверяет, что файл можно открыть на запись, не стирая его содержимое.</div>
 </dd>
 <dt><a href="passwordgenerator/Benchmark.html#checkWriter(java.io.PrintWriter,java.lang.String)" class="member-name-link">checkWriter(PrintWriter, String)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/Benchmark.html" title="class in passwordgenerator">Benchmark</a></dt>
 <dd>
@@ -265,6 +269,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Проверяет наличие аргумента командной строки.</div>
 </dd>
 </dl>
+<h2 class="title" id="I:I">I</h2>
+<dl class="index">
+<dt><a href="passwordgenerator/ConsoleApp.html#isTooLong(java.lang.String)" class="member-name-link">isTooLong(String)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/ConsoleApp.html" title="class in passwordgenerator">ConsoleApp</a></dt>
+<dd>
+<div class="block">Проверяет, слишком ли длинен пароль для вывода целиком.</div>
+</dd>
+</dl>
 <h2 class="title" id="I:L">L</h2>
 <dl class="index">
 <dt><a href="passwordgenerator/Launcher.html" class="type-name-link" title="class in passwordgenerator">Launcher</a> - Class in <a href="passwordgenerator/package-summary.html">passwordgenerator</a></dt>
@@ -376,9 +387,9 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="passwordgenerator/PasswordGenerator.html#%3Cinit%3E()" class="member-name-link">PasswordGenerator()</a> - Constructor for class passwordgenerator.<a href="passwordgenerator/PasswordGenerator.html" title="class in passwordgenerator">PasswordGenerator</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="passwordgenerator/ConsoleApp.html#printResult(java.lang.String,double)" class="member-name-link">printResult(String, double)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/ConsoleApp.html" title="class in passwordgenerator">ConsoleApp</a></dt>
+<dt><a href="passwordgenerator/ConsoleApp.html#printResult(java.lang.String,boolean,double)" class="member-name-link">printResult(String, boolean, double)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/ConsoleApp.html" title="class in passwordgenerator">ConsoleApp</a></dt>
 <dd>
-<div class="block">Выводит пароль или краткое сообщение для большой длины.</div>
+<div class="block">Выводит пароль или его начало, а также время генерации.</div>
 </dd>
 <dt><a href="passwordgenerator/SystemInfo.html#printToConsole()" class="member-name-link">printToConsole()</a> - Static method in class passwordgenerator.<a href="passwordgenerator/SystemInfo.html" title="class in passwordgenerator">SystemInfo</a></dt>
 <dd>
@@ -590,7 +601,7 @@ loadScripts(document, 'script');</script>
 <div class="block">Записывает строку итоговой статистики серии.</div>
 </dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a></main>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="constant-values.html">Constant&nbsp;Field&nbsp;Values</a></main>
 </div>
 </div>
 </body>
