@@ -37,7 +37,9 @@ public class ConsoleApp {
         long start = System.nanoTime();
         String password = new PasswordGenerator().generate(length, language, lower, upper, digits, special);
         double milliseconds = (System.nanoTime() - start) / 1_000_000.0;
-        printResult(password, milliseconds);
+        boolean copied = isTooLong(password) && copyToClipboard(password);
+        printResult(password, copied, milliseconds);
+        LOG.info("Console generation: length={}, time={} ms", password.length(), milliseconds);
     }
 
     /** Выводит вопрос и возвращает введённую пользователем строку. */
@@ -58,18 +60,20 @@ public class ConsoleApp {
         };
     }
 
-    /** Выводит пароль или краткое сообщение для большой длины. */
-    private static void printResult(String password, double milliseconds) {
-        if (password.length() <= 200) {
-            System.out.println("[+] " + password);
-        } else {
-            boolean copied = copyToClipboard(password);
+    /** Проверяет, слишком ли длинен пароль для вывода целиком. */
+    private static boolean isTooLong(String password) {
+        return password.length() > 200;
+    }
+
+    /** Выводит пароль или его начало, а также время генерации. */
+    private static void printResult(String password, boolean copied, double milliseconds) {
+        if (isTooLong(password)) {
             String message = copied ? "полный пароль в буфере обмена" : "полный пароль не скопирован";
-            System.out.println("[+] " + password.substring(0, 32)
-                    + "... (обрезано; " + message + ")");
+            System.out.println("[+] " + password.substring(0, 32) + "... (обрезано; " + message + ")");
+        } else {
+            System.out.println("[+] " + password);
         }
         System.out.printf(Locale.US, "[+] %.3f мс%n", milliseconds);
-        LOG.info("Console generation: length={}, time={} ms", password.length(), milliseconds);
     }
 
     /** Копирует текст в системный буфер обмена. */
