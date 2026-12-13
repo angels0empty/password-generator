@@ -26,23 +26,23 @@ public class ConsoleApp {
 
     /** Последовательно просит у пользователя параметры и создаёт пароль. */
     private static void runDialog(Scanner scanner) {
-        System.out.print("Длина: ");
-        int length = SettingsValidator.parseLength(scanner.nextLine());
-        System.out.print("Язык (en/ru/both): ");
-        String language = scanner.nextLine();
-        System.out.print("Прописные (y/n): ");
-        boolean upper = yes(scanner.nextLine());
-        System.out.print("Строчные (y/n): ");
-        boolean lower = yes(scanner.nextLine());
-        System.out.print("Цифры (пусто - нет): ");
-        String digits = scanner.nextLine().trim();
-        System.out.print("Спецсимволы (y/n): ");
-        boolean special = yes(scanner.nextLine());
+        int length = SettingsValidator.parseLength(ask(scanner, "Длина: "));
+        String language = ask(scanner, "Язык (en/ru/both): ");
+        boolean upper = yes(ask(scanner, "Прописные (y/n): "));
+        boolean lower = yes(ask(scanner, "Строчные (y/n): "));
+        String digits = ask(scanner, "Цифры (пусто - нет): ").trim();
+        boolean special = yes(ask(scanner, "Спецсимволы (y/n): "));
 
         long start = System.nanoTime();
         String password = new PasswordGenerator().generate(length, language, lower, upper, digits, special);
         double milliseconds = (System.nanoTime() - start) / 1_000_000.0;
         printResult(password, milliseconds);
+    }
+
+    /** Выводит вопрос и возвращает введённую пользователем строку. */
+    private static String ask(Scanner scanner, String question) {
+        System.out.print(question);
+        return scanner.nextLine();
     }
 
     /** Проверяет положительный ответ пользователя. */

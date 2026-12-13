@@ -52,7 +52,7 @@ public class Main extends Application {
         }
     }
 
-    /** Пробует открыть окно. Если графического окружения нет - продолжаем в консольном режимею */
+    /** Пробует открыть окно. Если графического окружения нет - продолжаем в консольном режиме. */
     private static void runGuiOrFallbackToConsole() throws Exception {
         try {
             launch(new String[0]);
