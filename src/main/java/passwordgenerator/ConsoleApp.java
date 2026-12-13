@@ -19,8 +19,9 @@ public class ConsoleApp {
         try {
             runDialog(new Scanner(System.in));
         } catch (Exception exception) {
-            LOG.error("Console mode error: {}", exception.getMessage());
+            LOG.error("Console mode error: {}", exception.getMessage(), exception);
             System.out.println("[-] " + exception.getMessage());
+            System.exit(1);
         }
     }
 
@@ -28,10 +29,10 @@ public class ConsoleApp {
     private static void runDialog(Scanner scanner) {
         int length = SettingsValidator.parseLength(ask(scanner, "Длина: "));
         String language = ask(scanner, "Язык (en/ru/both): ");
-        boolean upper = yes(ask(scanner, "Прописные (y/n): "));
-        boolean lower = yes(ask(scanner, "Строчные (y/n): "));
+        boolean upper = parseYesNo(ask(scanner, "Прописные (y/n): "));
+        boolean lower = parseYesNo(ask(scanner, "Строчные (y/n): "));
         String digits = ask(scanner, "Цифры (пусто - нет): ").trim();
-        boolean special = yes(ask(scanner, "Спецсимволы (y/n): "));
+        boolean special = parseYesNo(ask(scanner, "Спецсимволы (y/n): "));
 
         long start = System.nanoTime();
         String password = new PasswordGenerator().generate(length, language, lower, upper, digits, special);
@@ -42,12 +43,19 @@ public class ConsoleApp {
     /** Выводит вопрос и возвращает введённую пользователем строку. */
     private static String ask(Scanner scanner, String question) {
         System.out.print(question);
+        if (!scanner.hasNextLine()) {
+            throw new IllegalStateException("Ввод прерван: получены не все параметры");
+        }
         return scanner.nextLine();
     }
 
-    /** Проверяет положительный ответ пользователя. */
-    private static boolean yes(String value) {
-        return value.trim().equalsIgnoreCase("y") || value.trim().equalsIgnoreCase("д");
+    /** Разбирает ответ да/нет и отклоняет любые другие значения. */
+    private static boolean parseYesNo(String value) {
+        return switch (value.trim().toLowerCase(Locale.ROOT)) {
+            case "y", "yes", "д", "да" -> true;
+            case "n", "no", "нет", "не", "н" -> false;
+            default -> throw new IllegalArgumentException("Ответ должен быть y или n");
+        };
     }
 
     /** Выводит пароль или краткое сообщение для большой длины. */
