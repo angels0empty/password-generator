@@ -59,6 +59,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Добавляет результат серии в таблицу и обновляет прогресс.</div>
 </dd>
+<dt><a href="passwordgenerator/ConsoleApp.html#ask(java.util.Scanner,java.lang.String)" class="member-name-link">ask(Scanner, String)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/ConsoleApp.html" title="class in passwordgenerator">ConsoleApp</a></dt>
+<dd>
+<div class="block">Выводит вопрос и возвращает введённую пользователем строку.</div>
+</dd>
 <dt><a href="passwordgenerator/Benchmark.Result.html#average" class="member-name-link">average</a> - Variable in class passwordgenerator.<a href="passwordgenerator/Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a></dt>
 <dd>
 <div class="block">Среднее время генерации, мс.</div>
@@ -102,6 +106,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="passwordgenerator/Benchmark.html#checkStop()" class="member-name-link">checkStop()</a> - Static method in class passwordgenerator.<a href="passwordgenerator/Benchmark.html" title="class in passwordgenerator">Benchmark</a></dt>
 <dd>
 <div class="block">Проверяет запрос на отмену бенчмарка.</div>
+</dd>
+<dt><a href="passwordgenerator/Benchmark.html#checkWriter(java.io.PrintWriter,java.lang.String)" class="member-name-link">checkWriter(PrintWriter, String)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/Benchmark.html" title="class in passwordgenerator">Benchmark</a></dt>
+<dd>
+<div class="block">Сбрасывает буфер и проверяет, не было ли ошибки записи.</div>
 </dd>
 <dt><a href="passwordgenerator/GeneratorView.html#chooseFile()" class="member-name-link">chooseFile()</a> - Method in class passwordgenerator.<a href="passwordgenerator/GeneratorView.html" title="class in passwordgenerator">GeneratorView</a></dt>
 <dd>
@@ -161,7 +169,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="passwordgenerator/Benchmark.html#createWriter(java.io.File)" class="member-name-link">createWriter(File)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/Benchmark.html" title="class in passwordgenerator">Benchmark</a></dt>
 <dd>
-<div class="block">Создаёт UTF-8 writer для файла с резульатамти.</div>
+<div class="block">Создаёт UTF-8 writer для файла с результатами.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:D">D</h2>
@@ -316,6 +324,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Измеряет время создания одного пароля.</div>
 </dd>
+<dt><a href="passwordgenerator/Benchmark.html#measureSeries(int,int,int,java.util.function.ObjDoubleConsumer)" class="member-name-link">measureSeries(int, int, int, ObjDoubleConsumer&lt;Integer&gt;)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/Benchmark.html" title="class in passwordgenerator">Benchmark</a></dt>
+<dd>
+<div class="block">Выполняет прогрев и серию замеров, сообщая обработчику о каждом из них.</div>
+</dd>
 <dt><a href="passwordgenerator/Benchmark.Result.html#median" class="member-name-link">median</a> - Variable in class passwordgenerator.<a href="passwordgenerator/Benchmark.Result.html" title="class in passwordgenerator">Benchmark.Result</a></dt>
 <dd>
 <div class="block">Медианное время генерации, мс.</div>
@@ -427,7 +439,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="passwordgenerator/Benchmark.html#runSeries(int,int,int,java.io.PrintWriter,java.io.PrintWriter)" class="member-name-link">runSeries(int, int, int, PrintWriter, PrintWriter)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/Benchmark.html" title="class in passwordgenerator">Benchmark</a></dt>
 <dd>
-<div class="block">Выполняет прогрев и одну серию измерений.</div>
+<div class="block">Проводит серию измерений, сохраняет её результаты и пишет их в лог.</div>
 </dd>
 <dt><a href="passwordgenerator/GeneratorView.html#russianBox" class="member-name-link">russianBox</a> - Variable in class passwordgenerator.<a href="passwordgenerator/GeneratorView.html" title="class in passwordgenerator">GeneratorView</a></dt>
 <dd>&nbsp;</dd>
@@ -556,6 +568,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="passwordgenerator/SystemInfo.html#write(java.io.PrintWriter)" class="member-name-link">write(PrintWriter)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/SystemInfo.html" title="class in passwordgenerator">SystemInfo</a></dt>
 <dd>
 <div class="block">Пишет сведения о системе в переданный writer.</div>
+</dd>
+<dt><a href="passwordgenerator/Benchmark.html#writeDetail(java.io.PrintWriter,int,int,int,double)" class="member-name-link">writeDetail(PrintWriter, int, int, int, double)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/Benchmark.html" title="class in passwordgenerator">Benchmark</a></dt>
+<dd>
+<div class="block">Записывает один замер серии.</div>
 </dd>
 <dt><a href="passwordgenerator/SystemInfo.html#writeFile(java.io.File)" class="member-name-link">writeFile(File)</a> - Static method in class passwordgenerator.<a href="passwordgenerator/SystemInfo.html" title="class in passwordgenerator">SystemInfo</a></dt>
 <dd>
