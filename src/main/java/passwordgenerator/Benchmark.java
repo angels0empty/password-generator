@@ -14,6 +14,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
+import java.util.function.ObjDoubleConsumer;
 
 /** Проводит измерения скорости генерации и сохраняет их результаты. */
 public class Benchmark {
@@ -75,7 +76,7 @@ public class Benchmark {
         }
     }
 
-    /** Создаёт UTF-8 writer для файла с резульатамти. */
+    /** Создаёт UTF-8 writer для файла с результатами. */
     private static PrintWriter createWriter(File file) throws Exception {
         return new PrintWriter(new OutputStreamWriter(
                 new FileOutputStream(file), StandardCharsets.UTF_8));
@@ -87,30 +88,47 @@ public class Benchmark {
         summary.println("length;profile;min;max;average;median;chars_per_second");
     }
 
-    /** Выполняет прогрев и одну серию измерений. */
+    /** Проводит серию измерений, сохраняет её результаты и пишет их в лог. */
     private static Result runSeries(int length, int profile, int repeats,
                                     PrintWriter details, PrintWriter summary) throws Exception {
+        double[] times = measureSeries(length, profile, repeats,
+                (run, time) -> writeDetail(details, length, profile, run, time));
+        Result result = calculate(length, profile, times);
+
+        writeSummary(summary, result);
+        checkWriter(details, "Не удалось записать отдельные замеры в CSV");
+        checkWriter(summary, "Не удалось записать сводную статистику в CSV");
+
+        LOG.info("Run: length={}, profile=P{}, average={} ms", length, profile,
+                String.format(Locale.US, "%.3f", result.average));
+        return result;
+    }
+
+    /** Выполняет прогрев и серию замеров, сообщая обработчику о каждом из них. */
+    private static double[] measureSeries(int length, int profile, int repeats,
+                                          ObjDoubleConsumer<Integer> onMeasured)
+            throws InterruptedException {
         checkStop();
         generateProfile(length, profile);
         double[] times = new double[repeats];
         for (int run = 0; run < repeats; run++) {
             checkStop();
             times[run] = measure(length, profile);
-            details.printf(Locale.US, "%d;P%d;%d;%.3f%n", length, profile, run + 1, times[run]);
+            onMeasured.accept(run + 1, times[run]);
         }
+        return times;
+    }
 
-        Result result = calculate(length, profile, times);
-        writeSummary(summary, result);
-        details.flush();
-        if (details.checkError()) {
-            throw new IOException("Не удалось записать отдельные замеры в CSV");
+    /** Записывает один замер серии. */
+    private static void writeDetail(PrintWriter details, int length, int profile, int run, double time) {
+        details.printf(Locale.US, "%d;P%d;%d;%.3f%n", length, profile, run, time);
+    }
+
+    /** Сбрасывает буфер и проверяет, не было ли ошибки записи. */
+    private static void checkWriter(PrintWriter writer, String errorMessage) throws IOException {
+        if (writer.checkError()) {
+            throw new IOException(errorMessage);
         }
-        if (summary.checkError()) {
-            throw new IOException("Не удалось записать сводную статистику в CSV");
-        }
-        LOG.info("Run: length={}, profile=P{}, average={} ms", length, profile,
-                String.format(Locale.US, "%.3f", result.average));
-        return result;
     }
 
     /** Записывает строку итоговой статистики серии. */
